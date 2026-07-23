@@ -4,6 +4,11 @@ import { useState, useEffect } from "react";
 
 export const Route = createFileRoute("/teacher-dashboard")({
   component: TeacherDashboard,
+  validateSearch: (search: Record<string, unknown>) => {
+    return {
+      eagleViewName: search.eagleViewName as string | undefined
+    };
+  }
 });
 
 function TeacherDashboard() {
@@ -11,23 +16,62 @@ function TeacherDashboard() {
   const [assignedCourses, setAssignedCourses] = useState<any[]>([]);
   const [teacherName, setTeacherName] = useState("");
   const [students, setStudents] = useState<any[]>([]);
+  const [greeting, setGreeting] = useState("");
+  const [quote, setQuote] = useState("");
+  const search = Route.useSearch();
 
   useEffect(() => {
-    const userStr = localStorage.getItem('currentUser');
-    if (userStr) {
-      const user = JSON.parse(userStr);
-      if (user.role !== 'teacher') {
-        navigate({ to: '/login' });
-      } else {
-        setTeacherName(user.name);
-      }
+    if (search.eagleViewName) {
+       setTeacherName(search.eagleViewName);
     } else {
-      navigate({ to: '/login' });
+      const userStr = localStorage.getItem('currentUser');
+      if (userStr) {
+        const user = JSON.parse(userStr);
+        if (user.role !== 'teacher') {
+          navigate({ to: '/login' });
+        } else {
+          setTeacherName(user.name);
+        }
+      } else {
+        navigate({ to: '/login' });
+      }
     }
 
     const savedStudents = localStorage.getItem('students');
     if (savedStudents) setStudents(JSON.parse(savedStudents));
-  }, [navigate]);
+    
+    // Dynamic Greeting Logic
+    const hour = new Date().getHours();
+    let nameToUse = search.eagleViewName || "Teacher";
+    if (!nameToUse) {
+       const userStr = localStorage.getItem('currentUser');
+       if (userStr) {
+          try {
+             nameToUse = JSON.parse(userStr).name;
+          } catch (e) {}
+       }
+    }
+    
+    if (hour >= 5 && hour < 12) {
+      setGreeting(`Good morning, ${nameToUse}!`);
+    } else if (hour >= 12 && hour < 17) {
+      setGreeting(`Good afternoon, ${nameToUse}!`);
+    } else if (hour >= 17 && hour < 21) {
+      setGreeting(`Good evening, ${nameToUse}!`);
+    } else {
+      setGreeting(`Hello ${nameToUse}, burning the midnight oil!`);
+    }
+
+    const teacherQuotes = [
+      "The art of teaching is the art of assisting discovery.",
+      "Education is not the filling of a pail, but the lighting of a fire.",
+      "Teaching is the greatest act of optimism.",
+      "A good teacher can inspire hope, ignite the imagination, and instill a love of learning.",
+      "To teach is to touch a life forever."
+    ];
+    setQuote(teacherQuotes[Math.floor(Math.random() * teacherQuotes.length)]);
+    
+  }, [navigate, search.eagleViewName]);
 
   useEffect(() => {
     if (teacherName) {
@@ -69,6 +113,12 @@ function TeacherDashboard() {
         <div className="rounded-xl bg-white px-4 py-2 font-bold text-primary-deep shadow-sm border border-border">
           {teacherName}
         </div>
+      </div>
+
+      {/* Greeting and Quote Banner */}
+      <div className="mx-auto max-w-7xl mb-8 rounded-3xl bg-[#DBF1FF] border-2 border-[#122A5E] p-8 shadow-soft">
+        <h2 className="mb-2 text-3xl font-black text-[#122A5E] md:text-4xl">{greeting}</h2>
+        <p className="text-lg text-[#122A5E]/80 italic md:text-xl">"{quote}"</p>
       </div>
 
       <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-3">

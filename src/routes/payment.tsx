@@ -10,12 +10,14 @@ export const Route = createFileRoute("/payment")({
       course: (search.course as string) || "Unknown Course",
       plan: (search.plan as string) || "1-on-1 Mentoring",
       type: (search.type as string) || "junior", // 'junior' or 'senior'
+      amount: (search.amount as string) || "$0.00",
+      eagleViewId: search.eagleViewId as string | undefined
     };
   },
 });
 
 function PaymentPage() {
-  const { course, plan, type } = Route.useSearch();
+  const { course, plan, type, amount, eagleViewId } = Route.useSearch();
   const navigate = useNavigate();
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -28,13 +30,19 @@ function PaymentPage() {
       const existing = localStorage.getItem('enrolledCourses');
       const enrolled = existing ? JSON.parse(existing) : [];
       
-      const userStr = localStorage.getItem('currentUser');
-      const user = userStr ? JSON.parse(userStr) : { id: 'ST000' };
+      let userId: string;
+      if (eagleViewId) {
+        userId = eagleViewId;
+      } else {
+        const userStr = localStorage.getItem('currentUser');
+        const user = userStr ? JSON.parse(userStr) : { id: 'ST000' };
+        userId = user.id;
+      }
 
       // avoid duplicates based on course name and studentId
-      if (!enrolled.find((e: any) => e.name === course && e.studentId === user.id)) {
+      if (!enrolled.find((e: any) => e.name === course && e.studentId === userId)) {
         enrolled.push({
-          studentId: user.id,
+          studentId: userId,
           name: course,
           plan: plan,
           type: type, // to know if it's a junior or senior course
@@ -46,9 +54,9 @@ function PaymentPage() {
 
       setIsSuccess(true);
       
-      // go back to the relevant courses page after success
+      // go back to the dashboard after success to see the enrolled course
       setTimeout(() => {
-        navigate({ to: type === 'senior' ? '/senior-courses' : '/junior-courses' });
+        navigate({ to: '/student-dashboard', search: { tab: 'ongoing', eagleViewId: eagleViewId } });
       }, 2000);
     }, 1500);
   };
@@ -92,8 +100,8 @@ function PaymentPage() {
                 <span className="font-bold text-primary-deep">{plan}</span>
               </div>
               <div className="flex justify-between pb-2">
-                <span className="font-medium text-muted-foreground">Total (Dummy)</span>
-                <span className="text-2xl font-black text-primary">$0.00</span>
+                <span className="font-medium text-muted-foreground">Total (Demo)</span>
+                <span className="text-2xl font-black text-primary">{amount}</span>
               </div>
             </div>
           </div>

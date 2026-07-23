@@ -9,23 +9,43 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WriterDashboardRouteImport } from './routes/writer-dashboard'
 import { Route as TeacherDashboardRouteImport } from './routes/teacher-dashboard'
+import { Route as StudentDashboardRouteImport } from './routes/student-dashboard'
 import { Route as SeniorCoursesRouteImport } from './routes/senior-courses'
+import { Route as ScratchCourseRouteImport } from './routes/scratch-course'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as JuniorCoursesRouteImport } from './routes/junior-courses'
 import { Route as BookDemoRouteImport } from './routes/book-demo'
 import { Route as AdminDashboardRouteImport } from './routes/admin-dashboard'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WriterCourseCourseIdRouteImport } from './routes/writer-course.$courseId'
+import { Route as AdminPreviewCourseIdRouteImport } from './routes/admin-preview.$courseId'
 
+const WriterDashboardRoute = WriterDashboardRouteImport.update({
+  id: '/writer-dashboard',
+  path: '/writer-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TeacherDashboardRoute = TeacherDashboardRouteImport.update({
   id: '/teacher-dashboard',
   path: '/teacher-dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudentDashboardRoute = StudentDashboardRouteImport.update({
+  id: '/student-dashboard',
+  path: '/student-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SeniorCoursesRoute = SeniorCoursesRouteImport.update({
   id: '/senior-courses',
   path: '/senior-courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScratchCourseRoute = ScratchCourseRouteImport.update({
+  id: '/scratch-course',
+  path: '/scratch-course',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaymentRoute = PaymentRouteImport.update({
@@ -58,6 +78,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WriterCourseCourseIdRoute = WriterCourseCourseIdRouteImport.update({
+  id: '/writer-course/$courseId',
+  path: '/writer-course/$courseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPreviewCourseIdRoute = AdminPreviewCourseIdRouteImport.update({
+  id: '/admin-preview/$courseId',
+  path: '/admin-preview/$courseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -66,8 +96,13 @@ export interface FileRoutesByFullPath {
   '/junior-courses': typeof JuniorCoursesRoute
   '/login': typeof LoginRoute
   '/payment': typeof PaymentRoute
+  '/scratch-course': typeof ScratchCourseRoute
   '/senior-courses': typeof SeniorCoursesRoute
+  '/student-dashboard': typeof StudentDashboardRoute
   '/teacher-dashboard': typeof TeacherDashboardRoute
+  '/writer-dashboard': typeof WriterDashboardRoute
+  '/admin-preview/$courseId': typeof AdminPreviewCourseIdRoute
+  '/writer-course/$courseId': typeof WriterCourseCourseIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,8 +111,13 @@ export interface FileRoutesByTo {
   '/junior-courses': typeof JuniorCoursesRoute
   '/login': typeof LoginRoute
   '/payment': typeof PaymentRoute
+  '/scratch-course': typeof ScratchCourseRoute
   '/senior-courses': typeof SeniorCoursesRoute
+  '/student-dashboard': typeof StudentDashboardRoute
   '/teacher-dashboard': typeof TeacherDashboardRoute
+  '/writer-dashboard': typeof WriterDashboardRoute
+  '/admin-preview/$courseId': typeof AdminPreviewCourseIdRoute
+  '/writer-course/$courseId': typeof WriterCourseCourseIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,8 +127,13 @@ export interface FileRoutesById {
   '/junior-courses': typeof JuniorCoursesRoute
   '/login': typeof LoginRoute
   '/payment': typeof PaymentRoute
+  '/scratch-course': typeof ScratchCourseRoute
   '/senior-courses': typeof SeniorCoursesRoute
+  '/student-dashboard': typeof StudentDashboardRoute
   '/teacher-dashboard': typeof TeacherDashboardRoute
+  '/writer-dashboard': typeof WriterDashboardRoute
+  '/admin-preview/$courseId': typeof AdminPreviewCourseIdRoute
+  '/writer-course/$courseId': typeof WriterCourseCourseIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -99,8 +144,13 @@ export interface FileRouteTypes {
     | '/junior-courses'
     | '/login'
     | '/payment'
+    | '/scratch-course'
     | '/senior-courses'
+    | '/student-dashboard'
     | '/teacher-dashboard'
+    | '/writer-dashboard'
+    | '/admin-preview/$courseId'
+    | '/writer-course/$courseId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -109,8 +159,13 @@ export interface FileRouteTypes {
     | '/junior-courses'
     | '/login'
     | '/payment'
+    | '/scratch-course'
     | '/senior-courses'
+    | '/student-dashboard'
     | '/teacher-dashboard'
+    | '/writer-dashboard'
+    | '/admin-preview/$courseId'
+    | '/writer-course/$courseId'
   id:
     | '__root__'
     | '/'
@@ -119,8 +174,13 @@ export interface FileRouteTypes {
     | '/junior-courses'
     | '/login'
     | '/payment'
+    | '/scratch-course'
     | '/senior-courses'
+    | '/student-dashboard'
     | '/teacher-dashboard'
+    | '/writer-dashboard'
+    | '/admin-preview/$courseId'
+    | '/writer-course/$courseId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -130,12 +190,24 @@ export interface RootRouteChildren {
   JuniorCoursesRoute: typeof JuniorCoursesRoute
   LoginRoute: typeof LoginRoute
   PaymentRoute: typeof PaymentRoute
+  ScratchCourseRoute: typeof ScratchCourseRoute
   SeniorCoursesRoute: typeof SeniorCoursesRoute
+  StudentDashboardRoute: typeof StudentDashboardRoute
   TeacherDashboardRoute: typeof TeacherDashboardRoute
+  WriterDashboardRoute: typeof WriterDashboardRoute
+  AdminPreviewCourseIdRoute: typeof AdminPreviewCourseIdRoute
+  WriterCourseCourseIdRoute: typeof WriterCourseCourseIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/writer-dashboard': {
+      id: '/writer-dashboard'
+      path: '/writer-dashboard'
+      fullPath: '/writer-dashboard'
+      preLoaderRoute: typeof WriterDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/teacher-dashboard': {
       id: '/teacher-dashboard'
       path: '/teacher-dashboard'
@@ -143,11 +215,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeacherDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/student-dashboard': {
+      id: '/student-dashboard'
+      path: '/student-dashboard'
+      fullPath: '/student-dashboard'
+      preLoaderRoute: typeof StudentDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/senior-courses': {
       id: '/senior-courses'
       path: '/senior-courses'
       fullPath: '/senior-courses'
       preLoaderRoute: typeof SeniorCoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scratch-course': {
+      id: '/scratch-course'
+      path: '/scratch-course'
+      fullPath: '/scratch-course'
+      preLoaderRoute: typeof ScratchCourseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/payment': {
@@ -192,6 +278,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/writer-course/$courseId': {
+      id: '/writer-course/$courseId'
+      path: '/writer-course/$courseId'
+      fullPath: '/writer-course/$courseId'
+      preLoaderRoute: typeof WriterCourseCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-preview/$courseId': {
+      id: '/admin-preview/$courseId'
+      path: '/admin-preview/$courseId'
+      fullPath: '/admin-preview/$courseId'
+      preLoaderRoute: typeof AdminPreviewCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -202,8 +302,13 @@ const rootRouteChildren: RootRouteChildren = {
   JuniorCoursesRoute: JuniorCoursesRoute,
   LoginRoute: LoginRoute,
   PaymentRoute: PaymentRoute,
+  ScratchCourseRoute: ScratchCourseRoute,
   SeniorCoursesRoute: SeniorCoursesRoute,
+  StudentDashboardRoute: StudentDashboardRoute,
   TeacherDashboardRoute: TeacherDashboardRoute,
+  WriterDashboardRoute: WriterDashboardRoute,
+  AdminPreviewCourseIdRoute: AdminPreviewCourseIdRoute,
+  WriterCourseCourseIdRoute: WriterCourseCourseIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
